@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RDVSL</title>
+    <link rel="shortcut icon" href="icon.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <!-- إضافة مكتبة SheetJS للتعامل مع Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- FileSaver.js لتصدير الملفات -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    
+    
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <img src="telecom.png" alt="Telecom Logo" class="header-logo">
+            </div>
+            <div class="search-add-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Rechercher ND..." autocomplete="off">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <div class="add-client-form">
+                    <input type="text" id="newClientND" placeholder="Ex: 0539513465">
+                    <button class="btn btn-primary" onclick="addClient()">Créer</button>
+                </div>
+                <div class="import-export-buttons">
+                    <button class="btn btn-secondary" onclick="importExcel()" style="background: #ff8c42;"> Importer Excel</button>
+                    <button class="btn btn-secondary" onclick="exportExcel()" style="background: #ff8c42;"> Exporter Excel</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="clients-list" id="clientsList"></div>
+    </div>
+
+    <div class="save-indicator" id="saveIndicator">✓ Sauvegardé</div>
+
+    <script src="script.js"></script>
+</body>
+</html>

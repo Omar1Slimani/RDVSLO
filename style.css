@@ -1,0 +1,531 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff8c42 0%, #c8743f 100%);
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: #2a5298;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            margin-bottom: 15px;
+        }
+
+        .header h1 {
+            color: #1e3c72;
+            font-size: 22px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .search-add-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #ff8c42;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #1e3c72;
+            font-size: 18px;
+        }
+
+        .add-client-form {
+            display: flex;
+            gap: 8px;
+        }
+
+        .add-client-form input {
+            flex: 1;
+            padding: 12px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: #ff8c42;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #ff7629;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 140, 66, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* أزرار الاستيراد والتصدير */
+        .import-export-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .clients-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .client-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .client-card:hover {
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        /* ألوان رأس العميل - سيتم التحكم بها عبر JavaScript */
+        .client-header {
+            padding: 15px;
+            background: linear-gradient(135deg, #2a5298 0%,#2a5298 100%);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .client-header.ivr-ok {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+        }
+
+        .client-header.ivr-inj {
+            background: linear-gradient(135deg, #FFC107 0%, #FF9800 100%);
+            color: #333;
+        }
+
+        .client-header.ivr-rdv {
+            background: linear-gradient(135deg, #2196F3 0%, #0D47A1 100%);
+        }
+
+        .client-header.pdya-close {
+            background: linear-gradient(135deg, #f44336 0%, #b71c1c 100%);
+        }
+
+        .client-header.pdya-open {
+            background: linear-gradient(135deg, #9e9e9e 0%, #616161 100%);
+        }
+
+        .client-header:hover {
+            opacity: 0.9;
+        }
+
+        .client-info-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .client-main-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .client-nd {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .client-time-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .time-badge {
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .time-badge.inj {
+            background: rgba(255, 193, 7, 0.2);
+            border-color: #FFC107;
+        }
+
+        .time-badge.rdv {
+            background: rgba(33, 150, 243, 0.2);
+            border-color: #2196F3;
+        }
+
+        .client-basic-info {
+            display: flex;
+            gap: 10px;
+            font-size: 14px;
+            flex-wrap: wrap;
+        }
+
+        .service-badge, .type-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            text-align: center;
+            min-width: 80px;
+        }
+
+        /* ألوان Service */
+        .service-NON { background-color: #cccccc; color: #333; }
+        .service-MARMAT { background-color: #ff8c42; color: white; }
+        .service-WANA { background-color: #7b00ff; color: white; }
+        .service-IAM { background-color: #ff0000; color: white; }
+
+        /* ألوان Type */
+        .type-NON { background-color: #cccccc; color: #333; }
+        .type-GPON { background-color: #2196F3; color: white; }
+        .type-RTC { background-color: #e0e0e0; color: #333};
+        .type-VOIP { background-color: #9C27B0; color: white; }
+
+        /* ألوان خيارات القوائم المنسدلة */
+        select option[value="NON"] { background-color: #cccccc; }
+        select option[value="MARMAT"] { background-color: #ff8c42; color: white; }
+        select option[value="WANA"] { background-color: #7b00ff; color: white; }
+        select option[value="IAM"] { background-color: #ff0000; color: white; }
+        
+        select option[value="UP"] { background-color: #4CAF50; color: white; }
+        select option[value="Down"] { background-color: #ff0000; color: white; }
+
+        /* تلوين خانات الخيارات في النموذج */
+        #service-NON { background-color: #cccccc; color: #333; }
+        #service-MARMAT { background-color: #ff8c42; color: white; }
+        #service-WANA { background-color: #7b00ff; color: white; }
+        #service-IAM { background-color: #ff0000; color: white; }
+        
+        #acs-UP { background-color: #4CAF50; color: white; }
+        #acs-Down { background-color: #ff0000; color: white; }
+
+        .client-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-icon {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .btn-icon:hover {
+            background: #ff8c42;
+            transform: scale(1.1);
+        }
+
+        .client-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+
+        .client-details.open {
+            max-height: 2500px;
+            transition: max-height 0.5s ease-in;
+        }
+
+        .client-form {
+            padding: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #1e3c72;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff8c42;
+        }
+
+        /* تلوين خانات الخيارات في النموذج */
+        .colored-select {
+            color: white;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .inline-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .inline-group .form-group {
+            margin-bottom: 0;
+        }
+
+        .copy-btn {
+            background: #ff8c42;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+            white-space: nowrap;
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .copy-btn:hover {
+            background: #ff7629;
+        }
+
+        .time-display {
+            background: #f0f7ff;
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid #1e3c72;
+            text-align: center;
+            font-weight: 600;
+            color: #1e3c72;
+        }
+
+        .three-col-group {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #ff8c42;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .save-indicator {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            background: #ff8c42;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 14px;
+            z-index: 1000;
+        }
+
+        .save-indicator.show {
+            opacity: 1;
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding: 20px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 26px;
+                margin-bottom: 15px;
+            }
+
+            .search-add-container {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .search-box {
+                flex: 1;
+                min-width: 200px;
+            }
+
+            .add-client-form {
+                flex: 1;
+                min-width: 200px;
+            }
+
+            .import-export-buttons {
+                flex: 1;
+                min-width: 250px;
+            }
+
+            .client-header {
+                padding: 18px;
+            }
+
+            .client-nd {
+                font-size: 22px;
+            }
+
+            .client-form {
+                padding: 20px;
+            }
+
+            .three-col-group {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .inline-group {
+                flex-direction: row;
+                align-items: flex-end;
+            }
+
+            .inline-group .form-group {
+                flex: 1;
+            }
+
+            .copy-btn {
+                width: auto;
+                margin-top: 0;
+            }
+            
+            .client-main-info {
+                flex-direction: row;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .client-time-info {
+                margin-top: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .import-export-buttons {
+                flex-direction: column;
+            }
+        }
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .header-logo {
+            height: 70px;
+            width: auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+        @media (min-width: 768px) {
+            .header-logo {
+                height: 50px;
+            }
+
+            .logo-container {
+                margin-bottom: 15px;
+            }
+        }
+        @media (min-width: 768px) {
+            .header {
+                padding: 20px;
+            }
+        }
+
